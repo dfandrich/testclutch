@@ -23,7 +23,7 @@ def get_generic_project_name(checkrepo: str) -> tuple[str, str]:
     if len(parts) != 3:
         logger.error('Unsupported repository URL: %s', checkrepo)
         raise RuntimeError(f'Unsupported repository URL {checkrepo}')
-    return tuple(path.split('/')[1:3])
+    return tuple(parts[1:3])
 
 
 def get_project_name(args: str | argparse.Namespace) -> tuple[str, str]:
