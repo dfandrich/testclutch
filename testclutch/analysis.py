@@ -14,7 +14,7 @@ from testclutch import config
 from testclutch import db
 from testclutch import summarize
 from testclutch.gitdef import CommitInfo
-from testclutch.logdef import TestMeta, TestMetaStr
+from testclutch.logdef import TestMetaIn, TestMetaStr
 from testclutch.testcasedef import TestResult
 
 logger = logging.getLogger(__name__)
@@ -100,13 +100,14 @@ class ResultsOverTimeByUniqueJob:
         self.commits: list[CommitInfo] = []
 
     @staticmethod
-    def make_global_unique_job(meta: TestMeta) -> str:
+    def make_global_unique_job(meta: TestMetaIn) -> str:
         """Create a unique job name from the available metadata.
 
         This is the concatenation of: account,checkrepo,origin,uniquejobname
         It is used as a key to get info on a unique job name.
         """
-        return ','.join(meta.get(x, '') for x in ['account', 'checkrepo', 'origin', 'uniquejobname'])
+        return ','.join(str(meta.get(x, ''))
+                        for x in ['account', 'checkrepo', 'origin', 'uniquejobname'])
 
     def commit_url(self, commit_hash: str) -> str:
         """Return a URL for the given commit hash."""
@@ -140,7 +141,7 @@ class ResultsOverTimeByUniqueJob:
 
         return ''
 
-    def check_aborted(self, meta: TestMeta) -> bool:
+    def check_aborted(self, meta: TestMetaIn) -> bool:
         """Check if the CI metadata indicates an aborted test run."""
         if meta['origin'] == 'azure' and meta.get('cistepresult', '') == 'canceled':
             return True

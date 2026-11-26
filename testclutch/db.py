@@ -7,7 +7,7 @@ from collections.abc import Sequence
 
 from testclutch import config
 from testclutch.gitdef import CommitInfo
-from testclutch.logdef import SingleTestFinding, TestCases, TestMeta, TestMetaStr
+from testclutch.logdef import SingleTestFinding, TestCases, TestMetaIn, TestMetaStr
 
 logger = logging.getLogger(__name__)
 
@@ -18,7 +18,7 @@ DB_TIMEOUT = 600
 IntegrityError = sqlite3.IntegrityError
 
 # testid, rowtime, metadict
-TestRunRow = Sequence[tuple[int, datetime.datetime, TestMeta]]
+TestRunRow = Sequence[tuple[int, datetime.datetime, TestMetaStr]]
 
 
 class Datastore:
@@ -118,12 +118,12 @@ class Datastore:
         # TODO: create table to perform email->name mappings UNIQUE (repo, email)
         self.db.commit()
 
-    def store_test_meta(self, recid: int, meta: TestMeta):
+    def store_test_meta(self, recid: int, meta: TestMetaIn):
         for k, v in meta.items():
             self.cur.execute('INSERT INTO testrunmeta VALUES (?, ?, ?)', (recid, k, v))
         self.db.commit()
 
-    def store_test_run(self, meta: TestMeta, testresults: TestCases):
+    def store_test_run(self, meta: TestMetaIn, testresults: TestCases):
         index_time = meta.get('runtriggertime', meta.get('runstarttime', meta.get('runfinishtime')))
         repo = meta['checkrepo']
         origin = meta['origin']
@@ -203,7 +203,7 @@ class Datastore:
             results.extend([SingleTestFinding(a, b, c, d) for a, b, c, d in rows])
         return results
 
-#    def check_test_existence_UNUSED(self, meta: TestMeta) -> bool:
+#    def check_test_existence_UNUSED(self, meta: TestMetaIn) -> bool:
 #        """Check if a test log has already been stored
 #
 #        This is only useful for origins that 1) can save a round-trip for a
@@ -222,7 +222,7 @@ class Datastore:
 #        # TODO: COMPLETE THIS IF IT MAKES SENSE. Right now, writes are unconditional
 #        # and duplicate writes just raise IntegrityError which is ignored
 
-    def select_rec_id(self, meta: TestMeta) -> int | None:
+    def select_rec_id(self, meta: TestMetaIn) -> int | None:
         """Return the record ID matching a given test run."""
         repo = meta['checkrepo']
         origin = meta['origin']

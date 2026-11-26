@@ -1,5 +1,6 @@
 """Type definitions of parsed logs."""
 
+from collections.abc import Mapping
 from dataclasses import dataclass
 
 from testclutch.testcasedef import TestResult
@@ -18,4 +19,5 @@ class SingleTestFinding:
 TestCases = list[SingleTestFinding]
 TestMetaStr = dict[str, str]  # raw data from DB
 TestMeta = dict[str, str | int]  # data to be stored into DB
+TestMetaIn = Mapping[str, str | int]  # data used as an input parameter & unmodified
 ParsedLog = tuple[TestMeta, TestCases]

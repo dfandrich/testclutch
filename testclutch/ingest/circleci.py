@@ -18,7 +18,7 @@ from testclutch import logcache
 from testclutch import summarize
 from testclutch import urls
 from testclutch.ingest import circleciapi
-from testclutch.logdef import TestCases, TestMeta
+from testclutch.logdef import TestCases, TestMeta, TestMetaIn
 from testclutch.logparser import logparse
 
 logger = logging.getLogger(__name__)
@@ -218,7 +218,7 @@ class CircleIngestor:
             self.ingest_a_run(build_num)
         logger.debug(f'{count} matching runs found, {skipped} skipped')
 
-    def store_test_run(self, meta: TestMeta, testcases: TestCases):
+    def store_test_run(self, meta: TestMetaIn, testcases: TestCases):
         """Store the data about one test.
 
         This method may be overridden to do something other than storing.
@@ -237,7 +237,7 @@ class CircleIngestor:
                         self.ds.delete_test_run(rec_id)
                         self.ds.store_test_run(meta, testcases)
 
-    def process_log_file(self, fn: str, cimeta: TestMeta):
+    def process_log_file(self, fn: str, cimeta: TestMetaIn):
         logger.debug('Ingesting file %s', fn)
         if GET_FULL_LOG:
             readylog = logcache.open_cache_file(fn)
@@ -264,7 +264,7 @@ class CircleIngestor:
                 logger.debug('')
                 self.store_test_run(meta, testcases)
 
-    def process_log(self, build_run: int, steps: Iterable[dict[str, Any]], cimeta: TestMeta):
+    def process_log(self, build_run: int, steps: Iterable[dict[str, Any]], cimeta: TestMetaIn):
         for step in steps:
             assert len(step['actions']) == 1
             action = step['actions'][0]

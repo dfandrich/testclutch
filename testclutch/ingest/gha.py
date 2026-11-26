@@ -20,7 +20,7 @@ from testclutch import summarize
 from testclutch.ingest import ghaapi
 from testclutch.ingest import logprefix
 from testclutch.ingest import msbuild
-from testclutch.logdef import TestCases, TestMeta
+from testclutch.logdef import TestCases, TestMetaIn
 from testclutch.logparser import logparse
 
 logger = logging.getLogger(__name__)
@@ -202,7 +202,7 @@ class GithubIngestor:
                          'file names like %s', fn)
         return STRIP_LOG_FN_RE.sub('', fn)
 
-    def store_test_run(self, meta: TestMeta, testcases: TestCases):
+    def store_test_run(self, meta: TestMetaIn, testcases: TestCases):
         """Store the data about one test.
 
         This method may be overridden to do something other than storing.
@@ -228,7 +228,7 @@ class GithubIngestor:
                         self.ds.delete_test_run(rec_id)
                         self.ds.store_test_run(meta, testcases)
 
-    def find_job_step(self, jobs: dict[str, Any], meta: TestMeta) -> dict[str, Any]:
+    def find_job_step(self, jobs: dict[str, Any], meta: TestMetaIn) -> dict[str, Any]:
         assert jobs
         if 'cistep' in meta:
             ci_step_fn = meta['cistep']
@@ -239,7 +239,7 @@ class GithubIngestor:
                     return step
         return {}
 
-    def find_job(self, jobs: dict[str, Any], meta: TestMeta) -> dict[str, Any]:
+    def find_job(self, jobs: dict[str, Any], meta: TestMetaIn) -> dict[str, Any]:
         """Find the right job step in the GHA job info for this job."""
         workflow_name = meta['ciname']
         job_name = meta['cijob']
@@ -249,7 +249,7 @@ class GithubIngestor:
                 return job
         return {}
 
-    def process_log_file(self, fn: str, cimeta: TestMeta):
+    def process_log_file(self, fn: str, cimeta: TestMetaIn):
         try:
             log = zipfile.ZipFile(logcache.open_cache_file(fn, 'rb'))
         except zipfile.BadZipFile:

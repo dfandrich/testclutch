@@ -27,7 +27,7 @@ from testclutch.ingest import prazure
 from testclutch.ingest import prcircleci
 from testclutch.ingest import prcirrus
 from testclutch.ingest import prgha
-from testclutch.logdef import ParsedLog, TestCases, TestMeta
+from testclutch.logdef import ParsedLog, TestCases, TestMetaIn
 from testclutch.testcasedef import TestResult
 
 logger = logging.getLogger(__name__)
@@ -114,7 +114,7 @@ def parse_args(args=None) -> argparse.Namespace:
     return parser.parse_args(args=args)
 
 
-def success_fail_count(meta: TestMeta, testcases: TestCases, is_aborted: bool) -> tuple[str, str]:
+def success_fail_count(meta: TestMetaIn, testcases: TestCases, is_aborted: bool) -> tuple[str, str]:
     test_result = meta.get('testresult', 'unknown')
     prefix_char = ''
     if test_result == 'success':

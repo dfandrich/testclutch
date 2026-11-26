@@ -11,7 +11,7 @@ from testclutch import summarize
 from testclutch.ingest import appveyorapi
 from testclutch.ingest import logprefix
 from testclutch.ingest import msbuild
-from testclutch.logdef import TestCases, TestMeta
+from testclutch.logdef import TestCases, TestMetaIn
 from testclutch.logparser import logparse
 
 logger = logging.getLogger(__name__)
@@ -136,7 +136,7 @@ class AppveyorIngestor:
             logcache.move_into_cache_compressed(fn, newfn)
         return newfn
 
-    def store_test_run(self, meta: TestMeta, testcases: TestCases):
+    def store_test_run(self, meta: TestMetaIn, testcases: TestCases):
         """Store the data about one test.
 
         This method may be overridden to do something other than storing.
@@ -156,7 +156,7 @@ class AppveyorIngestor:
                         self.ds.delete_test_run(rec_id)
                         self.ds.store_test_run(meta, testcases)
 
-    def process_log_file(self, fn: str, cimeta: TestMeta):
+    def process_log_file(self, fn: str, cimeta: TestMetaIn):
         logger.debug('Processing file %s', fn)
         # TODO: Assuming local charset; probably convert from ISO-8859-1 instead
         readylog = msbuild.MsBuildLog(

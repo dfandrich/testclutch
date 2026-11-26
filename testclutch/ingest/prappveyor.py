@@ -4,7 +4,7 @@ import logging
 
 from testclutch import config
 from testclutch.ingest import appveyor
-from testclutch.logdef import ParsedLog, TestCases, TestMeta
+from testclutch.logdef import ParsedLog, TestCases, TestMetaIn
 
 logger = logging.getLogger(__name__)
 
@@ -19,7 +19,7 @@ class AppveyorAnalyzeJob(appveyor.AppveyorIngestor):
         super().__init__(*args)
         self.test_results: list[ParsedLog] = []
 
-    def store_test_run(self, meta: TestMeta, testcases: TestCases):
+    def store_test_run(self, meta: TestMetaIn, testcases: TestCases):
         """Store test results in a list.
 
         This overrides the method in the base class.

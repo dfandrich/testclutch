@@ -9,6 +9,7 @@ import datetime
 import json
 import logging
 import re
+from collections.abc import Mapping
 from typing import Any
 
 from testclutch import netreq
@@ -95,7 +96,7 @@ class GithubApi:
         return headers
 
     def _http_get_paged_json(self, url: str, headers: dict[str, str],
-                             params: dict[str, str | int] | None = None
+                             params: Mapping[str, str | int] | None = None
                              ) -> dict[str, Any] | list[Any]:
         """Perform a paged HTTP get, combining all paged results in array.
 
@@ -106,7 +107,7 @@ class GithubApi:
 
         Returns the Python equivalent of the JSON data structure (which will be a dict).
         """
-        useparams = params.copy() if params else {}
+        useparams = dict(params).copy() if params else {}
         useparams['per_page'] = PAGINATION
         useparams['page'] = 1
         combined = None

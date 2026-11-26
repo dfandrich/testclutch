@@ -6,6 +6,7 @@ import datetime
 import logging
 import re
 import sys
+from collections.abc import Mapping
 
 from testclutch import argparsing
 from testclutch import config
@@ -111,11 +112,11 @@ class OpenMetricsBuilder:
     }
 
     def __init__(self):
-        self.labels: dict[str, str] = {}
+        self.labels: Mapping[str, str] = {}
         self.timestamp = 0
         self.types: set[str] = set()
 
-    def set_labels(self, labels: dict[str, str]):
+    def set_labels(self, labels: Mapping[str, str]):
         """Set any additional labels to attach to metrics."""
         self.labels = labels
 
@@ -309,7 +310,7 @@ def main() -> int:
         else:
             # OpenMetrics always uses UTF-8, so override stdout to use that no matter what the
             # user's default encoding
-            assert hasattr(sys.stdout, 'reconfigure')  # satisfy pytype that this exists
+            assert hasattr(sys.stdout, 'reconfigure') and callable(sys.stdout.reconfigure)
             sys.stdout.reconfigure(encoding='utf-8')
             output_openmetrics(ds, rows, args.instance)
 

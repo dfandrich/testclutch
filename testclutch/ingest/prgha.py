@@ -5,7 +5,7 @@ import logging
 
 from testclutch import config
 from testclutch.ingest import gha
-from testclutch.logdef import ParsedLog, TestCases, TestMeta
+from testclutch.logdef import ParsedLog, TestCases, TestMeta, TestMetaIn
 
 logger = logging.getLogger(__name__)
 
@@ -27,7 +27,7 @@ class GithubAnalyzeJob(gha.GithubIngestor):
         self.test_results: list[ParsedLog] = []
         self.prmeta: TestMeta = {}
 
-    def _is_matching_run(self, run: TestMeta, commit: str) -> bool:
+    def _is_matching_run(self, run: TestMetaIn, commit: str) -> bool:
         return (run['event'] == PR_EVENT
                 and run['status'] == 'completed'
                 and run['head_sha'] == commit)
@@ -67,7 +67,7 @@ class GithubAnalyzeJob(gha.GithubIngestor):
         logger.debug('Found %d matching runs', len(found))
         return found
 
-    def store_test_run(self, meta: TestMeta, testcases: TestCases):
+    def store_test_run(self, meta: TestMetaIn, testcases: TestCases):
         """Store test results in a list.
 
         This overrides the method in the base class.

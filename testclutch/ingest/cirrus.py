@@ -11,7 +11,7 @@ from testclutch import db
 from testclutch import logcache
 from testclutch import summarize
 from testclutch.ingest import cirrusapi
-from testclutch.logdef import TestCases, TestMeta
+from testclutch.logdef import TestCases, TestMeta, TestMetaIn
 from testclutch.logparser import logparse
 
 logger = logging.getLogger(__name__)
@@ -160,7 +160,7 @@ class CirrusIngestor:
                 logcache.move_into_cache_compressed(fn, newfn)
         return None
 
-    def store_test_run(self, meta: TestMeta, testcases: TestCases):
+    def store_test_run(self, meta: TestMetaIn, testcases: TestCases):
         """Store the data about one test.
 
         This method may be overridden to do something other than storing.
@@ -179,7 +179,7 @@ class CirrusIngestor:
                         self.ds.delete_test_run(rec_id)
                         self.ds.store_test_run(meta, testcases)
 
-    def ingest_log_file(self, fn: str, cimeta: TestMeta):
+    def ingest_log_file(self, fn: str, cimeta: TestMetaIn):
         logger.debug('Ingesting file %s', fn)
         # TODO: Assuming local charset; probably convert from ISO-8859-1 instead
         readylog = logcache.open_cache_file(fn)
@@ -203,7 +203,7 @@ class CirrusIngestor:
 
                 self.store_test_run(meta, testcases)
 
-    def ingest_log(self, run_id: int, task_id: int, commands: Iterable[str], cimeta: TestMeta):
+    def ingest_log(self, run_id: int, task_id: int, commands: Iterable[str], cimeta: TestMetaIn):
         for command in commands:
             jobmeta = {}
             jobmeta['cistep'] = command

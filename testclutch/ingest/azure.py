@@ -11,7 +11,7 @@ from testclutch import logcache
 from testclutch import summarize
 from testclutch.ingest import azureapi
 from testclutch.ingest import logprefix
-from testclutch.logdef import TestCases, TestMeta
+from testclutch.logdef import TestCases, TestMetaIn
 from testclutch.logparser import logparse
 
 logger = logging.getLogger(__name__)
@@ -222,7 +222,7 @@ class AzureIngestor:
                 logcache.move_into_cache_compressed(fn, newfn)
         return newfn
 
-    def store_test_run(self, meta: TestMeta, testcases: TestCases):
+    def store_test_run(self, meta: TestMetaIn, testcases: TestCases):
         """Store the data about one test.
 
         This method may be overridden to do something other than storing.
@@ -241,7 +241,7 @@ class AzureIngestor:
                         self.ds.delete_test_run(rec_id)
                         self.ds.store_test_run(meta, testcases)
 
-    def ingest_log_file(self, fn: str, cimeta: TestMeta):
+    def ingest_log_file(self, fn: str, cimeta: TestMetaIn):
         logger.debug('Ingesting file %s', fn)
         # TODO: Assuming local charset; probably convert from ISO-8859-1 instead
         readylog = logprefix.FixedPrefixedLog(logcache.open_cache_file(fn), prefixlen=29)
@@ -265,7 +265,7 @@ class AzureIngestor:
                 self.store_test_run(meta, testcases)
 
     def ingest_log(self, build_id: int, tasks: Iterable[dict[str, Any]],
-                   cimeta: dict[str, str]):
+                   cimeta: TestMetaIn):
         for task in tasks:
             jobmeta = {}
             jobmeta['cistep'] = task['name']

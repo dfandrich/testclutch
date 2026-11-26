@@ -9,7 +9,7 @@ from testclutch import logcache
 from testclutch import summarize
 from testclutch.filedef import TextIOReadline
 from testclutch.ingest import curlautoapi
-from testclutch.logdef import TestCases, TestMeta
+from testclutch.logdef import TestCases, TestMeta, TestMetaIn
 from testclutch.logparser import logparse
 
 logger = logging.getLogger(__name__)
@@ -123,7 +123,7 @@ class CurlAutoIngestor:
             logcache.move_into_cache_compressed(fn, newfn)
         return newfn
 
-    def ingest_log_file(self, fn: str, cimeta: TestMeta):
+    def ingest_log_file(self, fn: str, cimeta: TestMetaIn):
         logger.debug('Ingesting file %s', fn)
         # TODO: Assuming local charset; probably convert from ISO-8859-1 instead
         readylog = MassagedLog(logcache.open_cache_file(fn))
@@ -151,7 +151,7 @@ class CurlAutoIngestor:
                 logger.debug('')
                 self.store_test_run(meta, testcases)
 
-    def store_test_run(self, meta: TestMeta, testcases: TestCases):
+    def store_test_run(self, meta: TestMetaIn, testcases: TestCases):
         """Store the data about one test.
 
         This method may be overridden to do something other than storing.
@@ -171,5 +171,5 @@ class CurlAutoIngestor:
                         self.ds.delete_test_run(rec_id)
                         self.ds.store_test_run(meta, testcases)
 
-    def ingest_log(self, log_name: str, cimeta: TestMeta):
+    def ingest_log(self, log_name: str, cimeta: TestMetaIn):
         return self.ingest_log_file(self._log_file_path(log_name), cimeta)
