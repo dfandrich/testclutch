@@ -87,11 +87,13 @@ def parse_uname(uname: str) -> TestMetaStr:
         # This uname swaps the normal host and version fields
         meta['systemhost'] = syspartsblanks[2]
         meta['systemosver'] = syspartsblanks[1]
-    elif meta['systemos'] == 'Zephyr' and len(sysparts) == 10:
+    elif meta['systemos'] in {'Zephyr', 'toaru'} and len(sysparts) == 10:
         meta['arch'] = sysparts[-2]
     elif meta['systemos'] == 'QNX' and len(sysparts) == 6:
         meta['arch'] = sysparts[-1]
     elif meta['systemos'] == 'ELKS' and len(sysparts) == 12:
+        meta['arch'] = sysparts[-1]
+    elif meta['systemos'] == 'xenus' and len(sysparts) == 8:
         meta['arch'] = sysparts[-1]
     elif meta['systemos'] == 'Sortix' and len(sysparts) >= 11:
         meta['arch'] = sysparts[-4]

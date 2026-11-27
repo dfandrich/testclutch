@@ -259,6 +259,13 @@ class TestParseUname(unittest.TestCase):
             'AIX power-aix 1 7 00F84C0C4C00')
         )
         self.assertDictEqual({
+            'systemos': 'BeOS',
+            'systemhost': 'beos',
+            'systemosver': '5.0',
+        }, uname.parse_uname(
+            'BeOS beos 5.0 1000009 BePC unknown')
+        )
+        self.assertDictEqual({
             'systemos': 'Haiku',
             'systemhost': 'shredder',
             'systemosver': '1',
@@ -360,6 +367,37 @@ class TestParseUname(unittest.TestCase):
             'arch': 'i386'
         }, uname.parse_uname(
             'AROS arosbox.arosnet 12.1 41 Nov 26 2018 i386 AROS')
+        )
+        self.assertDictEqual({
+            'systemos': 'Sanos',
+            'systemhost': 'localhost',
+            'systemosver': '1.3.5.0',
+        }, uname.parse_uname(
+            'Sanos localhost 1.3.5.0 prerelease 2025-02-08 19:34:29 Intel Pentium III (Katmai)')
+        )
+        self.assertDictEqual({
+            'systemos': 'toaru',
+            'systemhost': 'livecd',
+            'systemosver': '1.6.1-076426f1',
+            'arch': 'i686'
+        }, uname.parse_uname(
+            'toaru livecd 1.6.1-076426f1 core Oct 12 2018 20:24:02 i686 ToaruOS')
+        )
+        self.assertDictEqual({
+            'systemos': 'xenus',
+            'systemhost': 'xenus',
+            'systemosver': '5.1',
+            'arch': 'i386'
+        }, uname.parse_uname(
+            'xenus xenus 5.1 May 20 2019 19:07:35 i386')
+        )
+        # This is Vanadium OS
+        self.assertDictEqual({
+            'systemos': 'nameless',
+            'systemhost': 'localhost',
+            'systemosver': '1.4.1',
+        }, uname.parse_uname(
+            'nameless localhost 1.4.1 Feb 13 2018 i386-pc')
         )
 
     def test_bad_uname(self):
