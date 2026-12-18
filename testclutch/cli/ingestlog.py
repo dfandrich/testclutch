@@ -199,7 +199,7 @@ def ingest_files(args: argparse.Namespace):
         extrameta = parse_meta(args)
 
         for fn in args.files:
-            with sys.stdin if fn == '-' else open(fn, 'r') as file:
+            with sys.stdin if fn == '-' else open(fn) as file:
                 for meta, testcases in logparse.parse_log_files(file):
                     meta['origin'] = args.origin
                     meta['checkrepo'] = args.checkrepo

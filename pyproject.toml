@@ -110,7 +110,7 @@ blanks-before-imports = 1
 noqa-require-code = true
 
 [tool.ruff]
-lint.ignore = ["E741", "I001", "RUF100", "RUF101"]
+lint.ignore = ["RUF021", "RUF100", "RUF101", "RUF105", "RUF201", "E741", "I001", "PLW1514"]
 lint.external = ["I100", "PAR104"]
 
 [tool.pyrefly]
